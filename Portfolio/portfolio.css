@@ -1,0 +1,174 @@
+body {
+    background-color: rgb(240, 186, 141);
+    text-align: center;
+}
+
+/* --- New styles for sections --- */
+.header-section {
+    position: relative; /* Crucial for positioning the code bits */
+    overflow: hidden; /* Prevents code bits from floating out */
+    padding: 2rem;
+    border-bottom: 2px solid #333;
+    margin-bottom: 2rem;
+    background-color: #f0f0f0; /* New background color for the header */
+}
+
+/* --- Styles for floating code bits --- */
+.code-bit {
+    position: absolute;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.5rem;
+    color: rgba(0, 0, 0, 0.2);
+    animation: float-center 8s infinite ease-in-out;
+    z-index: 0; /* Places them behind the h1 title */
+}
+
+
+.code-bit.bit1 { top: 10%; left: 15%; animation-duration: 22s; }
+.code-bit.bit2 { top: 60%; left: 5%; animation-duration: 30s; animation-delay: -5s; }
+.code-bit.bit3 { top: 20%; left: 80%; animation-duration: 18s; }
+.code-bit.bit4 { top: 70%; left: 90%; animation-duration: 25s; animation-delay: -10s; }
+.code-bit.bit5 { top: 50%; left: 50%; animation-duration: 28s; }
+.code-bit.bit6 { top: 30%; left: 60%; animation-duration: 24s; color: #e17055; font-weight: bold; text-shadow: 1px 1px 8px #fff; }
+.code-bit.bit7 { top: 80%; left: 30%; animation-duration: 26s; color: #00b894; font-style: italic; text-shadow: 1px 1px 8px #222; }
+.code-bit.bit8 { top: 40%; left: 75%; animation-duration: 20s; color: #0984e3; font-weight: bold; text-shadow: 1px 1px 8px #fff; }
+.code-bit.bit9 { top: 15%; left: 70%; animation-duration: 32s; color: #fdcb6e; font-family: 'Consolas', monospace; text-shadow: 1px 1px 8px #333; }
+.code-bit.bit10 { top: 65%; left: 40%; animation-duration: 21s; color: #6c5ce7; font-weight: bold; text-shadow: 1px 1px 8px #fff; }
+/* New animation: float to center, then float away, repeat */
+@keyframes float-center {
+    0% {
+        /* Start at original position */
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+    20% {
+        /* Move toward center, scale up */
+        transform: translate(40vw, 20vh) scale(1.3) rotate(10deg);
+        opacity: 1;
+    }
+    50% {
+        /* Centered, largest, most visible */
+        transform: translate(45vw, 25vh) scale(1.5) rotate(-10deg);
+        opacity: 1;
+    }
+    80% {
+        /* Move back toward original */
+        transform: translate(0, 0) scale(1.3) rotate(5deg);
+        opacity: 1;
+    }
+    100% {
+        /* Back to original */
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+
+/* Animation for the h1 element */
+h1 {
+    position: relative; /* Ensures h1 stays on top of code bits */
+    z-index: 1; /* Ensures h1 stays on top of code bits */
+    display: inline-block; /* Important for the width animation */
+    overflow: hidden; /* Hides the text until the animation reveals it */
+    white-space: nowrap; /* Prevents the text from wrapping */
+    text-decoration: underline; /* Underlines the text */
+    border-right: .15em solid orange; /* This will be the blinking cursor */
+    font-size: 2.5rem; /* Adjust size as needed */
+    
+    /* Apply all three animations */
+    animation: 
+        typing 5s steps(25, end), /* The typing effect (slower) */
+        blink-caret .75s step-end 7, /* The blinking cursor (adjusted duration) */
+        change-color 10s linear infinite; /* The color changing effect */
+}
+
+/* The typing effect animation */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* The blinking cursor animation */
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: orange; }
+}
+
+/* The color changing animation */
+@keyframes change-color {
+    0%   { color: #333; } /* Start color */
+    25%  { color: blue; }
+    50%  { color: red; }
+    75%  { color: green; }
+    100% { color: #333; } /* End color (same as start for a smooth loop) */
+}
+
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+img {
+    animation: pulse 2s ease-in-out infinite;
+    border-radius: 25px; /* This will curve the corners of the image */
+    border: 5px solid #333; /* Adds a solid border around the image */
+}
+
+/* --- New styles for the skills animation --- */
+
+.skills-line {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Initially hide the skills and separators */
+.skills-line .skill,
+.skills-line .separator {
+    opacity: 0;
+    animation: fadeIn 5s forwards;
+}
+
+/* Define the fade-in animation */
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Set specific colors for each skill */
+.skill.java {
+    color: #bb20f8; /* A color associated with Java */
+}
+
+.skill.python {
+    color: #3776ab; /* A color associated with Python */
+}
+
+.skill.c {
+    color: #5c6bc0; /* A color for C */
+}
+
+/* Stagger the animation with delays */
+.skills-line .java {
+    animation-delay: 0.5s;
+}
+.skills-line .separator:nth-of-type(1) {
+    animation-delay: 1s;
+}
+.skills-line .python {
+    animation-delay: 1.5s;
+}
+.skills-line .separator:nth-of-type(2) {
+    animation-delay: 2s;
+}
+.skills-line .c {
+    animation-delay: 2.5s;
+}
